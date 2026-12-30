@@ -1,0 +1,5 @@
+# Optional native example only. CPython 3.12.15. Direct pins, not a full lockfile.
+tinker==0.43.0
+transformers==5.27.1
+tokenizers==0.23.3
+huggingface-hub==2.8.0
