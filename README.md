@@ -1,10 +1,10 @@
 ![Quilltrim wordmark and a teal feather on a navy background](./quilltrim.png)
 
-# Quilltrim · Inkling 2 Mini r31s50
+# Quilltrim · Inkling 2 Mini
 
 An independent community project exploring how a rank-32 adapter changes the answers and generation length of [Thinking Machines’ Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini). Quilltrim is the proposed release name for the existing r31s50 checkpoint.
 
-**Methods and results preview.** This repository contains aggregate counts, an offline calculator and a validator for the original Tinker adapter. There are no weights here. The proposed Hub destination is `MatthewM1102/Quilltrim-Inkling-2-Mini-r31s50` under [MatthewM1102 on Hugging Face](https://huggingface.co/MatthewM1102). The release is pending rights and installation review.
+**Methods and results preview.** This repository contains aggregate counts, an offline calculator and a validator for the original Tinker adapter. There are no weights here. The proposed Hub destination is `MatthewM1102/Quilltrim-Inkling-2-Mini` under [MatthewM1102 on Hugging Face](https://huggingface.co/MatthewM1102). The release is pending rights and installation review.
 
 ![Across 1,586 questions, generated tokens fell 48.5% from 7,970,998 to 4,104,947. Correct answers rose from 1,275 to 1,297.](./token-comparison.png)
 
