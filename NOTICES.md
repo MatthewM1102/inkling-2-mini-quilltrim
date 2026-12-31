@@ -1,18 +1,20 @@
 # Notices and sources
 
-## Scope of this draft
+## Quilltrim · r31s50
 
-The proposed [MIT + No Capture 1.1](LICENSE) covers the author’s original documentation and any original software in this directory only. The identifier is `LicenseRef-MITNC-1.1`. This source-available license excludes specified parties and uses, requires retention of its notice and includes downstream conditions. See the [upstream license text](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE). Only the copyright line has been customized. Publication and the grant remain subject to approval.
+Copyright 2026 MatthewM1102
 
-The license does not grant exclusive rights in factual measurements. No third-party dataset, evaluation question, model, adapter, software package, original log or service access is distributed. External works retain their respective terms. A reference identifies provenance and implies no affiliation or endorsement.
+The original Quilltrim LoRA adapter, instructions and project code are released under the [Apache License, Version 2.0](LICENSE). The adapter contains learned changes to attention, routed experts and the output head of Inkling 2 Mini. The training and interpolation steps are described in the [model card](https://huggingface.co/MatthewM1102/Quilltrim-Inkling-2-Mini).
+
+The complete native adapter is distributed on [Hugging Face](https://huggingface.co/MatthewM1102/Quilltrim-Inkling-2-Mini). The base model, third-party datasets, evaluation questions, training transcripts, service credentials and optimizer state are excluded. Third-party works retain their own terms. Identification of a source does not imply affiliation or endorsement.
 
 ## Graphics
 
-The Quilltrim banner was generated with an AI image tool. The original file retains its embedded Content Credentials. The two charts use the nine aggregate results reported here. The proposed documentation license covers original chart design to the extent the author holds those rights. No exclusive claim is made to the generated artwork, measurements or third-party marks.
+The Quilltrim banner was generated with an AI image tool. The original file retains its embedded Content Credentials. The two charts use the nine aggregate results reported here. The documentation license covers original chart design to the extent the author holds those rights. No exclusive claim is made to the generated artwork, measurements or third-party marks.
 
 ## Model and software
 
-- Thinking Machines Lab, [Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/5703cc202c340ac1bfcaa761345d5fd4cfc1d21c), [model card](https://thinkingmachines.ai/model-card/inkling-2-mini/), [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The separate experimental adapter changes low-rank factors through training and interpolation. No model file is included.
+- Thinking Machines Lab, [Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/5703cc202c340ac1bfcaa761345d5fd4cfc1d21c), [model card](https://thinkingmachines.ai/model-card/inkling-2-mini/), [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Quilltrim modifies the model through separately trained and interpolated LoRA factors. The underlying checkpoint is unchanged.
 - Thinking Machines Lab, [Tinker](https://github.com/thinking-machines-lab/tinker) and [Tinker Cookbook](https://github.com/thinking-machines-lab/tinker-cookbook). Hosting is subject to [service terms](https://thinkingmachines.ai/legal/terms/). The original campaign used an Inkling renderer from [Prime Intellect](https://github.com/PrimeIntellect-ai) and Tinker evaluation utilities. Optional local tokenization uses [Transformers](https://github.com/huggingface/transformers).
 
 ## Training sources

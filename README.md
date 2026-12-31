@@ -2,9 +2,11 @@
 
 # Quilltrim · Inkling 2 Mini
 
-An independent community project exploring how a rank-32 adapter changes the answers and generation length of [Thinking Machines’ Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini). Quilltrim is the proposed release name for the existing r31s50 checkpoint.
+An independent community project exploring how a rank-32 adapter changes the answers and generation length of [Thinking Machines’ Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini). Quilltrim is the release name for checkpoint r31s50.
 
-**Methods and results preview.** This repository contains aggregate counts, an offline calculator and a validator for the original Tinker adapter. There are no weights here. The proposed Hub destination is `MatthewM1102/Quilltrim-Inkling-2-Mini` under [MatthewM1102 on Hugging Face](https://huggingface.co/MatthewM1102). The release is pending rights and installation review.
+[**Download the complete adapter**](https://huggingface.co/MatthewM1102/Quilltrim-Inkling-2-Mini/resolve/main/adapter_model.safetensors?download=true) · [Setup and first request](USAGE.md) · [Model card](https://huggingface.co/MatthewM1102/Quilltrim-Inkling-2-Mini) · [Apache 2.0](LICENSE)
+
+The 1.48 GB download contains all 434 LoRA tensors in Tinker's native external-weights format. This repository contains the instructions, a file validator, the aggregate results and an offline calculator. The base model is available separately.
 
 ![Across 1,586 questions, generated tokens fell 48.5% from 7,970,998 to 4,104,947. Correct answers rose from 1,275 to 1,297.](./token-comparison.png)
 
@@ -45,7 +47,7 @@ python test_release.py
 
 The first command reads [nine aggregate rows](results.csv) and reconstructs both tables, paired results and token counts. The second checks the arithmetic, file validator and simulated SDK flow. [Methods](METHODS.md) explains grading, uncertainty and training. There are no prompts, completions or per-item records here, so the commands cannot independently regrade answers or retrain the model.
 
-## Check an adapter you already have
+## Verify the downloaded adapter
 
 ```console
 python validate_adapter.py "/path/to/adapter_model.safetensors"
@@ -57,8 +59,8 @@ The check reads the entire file. It requires the expected byte length, all 434 F
 4c6685281d96a9bb7df1938756d73f0a9e00ceebd183680135f24f16564beac2
 ```
 
-Success confirms file identity. [Compatibility and installation](COMPATIBILITY.md) distinguishes the historical private Tinker import, the offline checks and the pending clean installation. The optional SDK example does nothing when executed as a script. No other runtime is advertised.
+Success confirms file identity. [Compatibility and installation](COMPATIBILITY.md) distinguishes the historical private Tinker import, the offline checks and the unverified fresh installation. The optional SDK example does nothing when executed as a script. No other runtime is advertised.
 
 ## Licensing
 
-[MIT + No Capture 1.1](LICENSE) is proposed for original code and documentation, subject to author approval. It is source-available. [Notices and sources](NOTICES.md) explain its scope. No rights to the adapter, model, datasets or external software are granted by this draft. See [SHA256SUMS](SHA256SUMS) for file digests.
+The Quilltrim adapter, instructions and original project code are available under the [Apache License, Version 2.0](LICENSE). Third-party materials retain their own terms. See [notices and sources](NOTICES.md) for attribution and [SHA256SUMS](SHA256SUMS) for file digests.

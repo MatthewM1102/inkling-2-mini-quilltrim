@@ -1,4 +1,4 @@
-"""An opt-in SDK call sequence for a future authorized installation. No CLI."""
+"""Opt-in native Tinker upload, restore and sampling helpers for Quilltrim."""
 from pathlib import Path
 import hashlib
 
@@ -18,6 +18,28 @@ FILES = {
     "tokenizer.json": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
     "tokenizer_config.json": "bf09342d285139fd37ce10c70878af1d52cb390e9901e10248654293a80ee636",
 }
+
+
+def download_tokenizer(directory):
+    """Fetch the four pinned public files into a new directory, without Hub cache metadata."""
+    from huggingface_hub import hf_hub_download
+    from shutil import copyfile
+    target = Path(directory)
+    if target.exists() or target.is_symlink():
+        raise FileExistsError("Choose a new tokenizer directory")
+    files = {}
+    for name, expected in FILES.items():
+        src = Path(hf_hub_download(
+            repo_id="thinkingmachines/Inkling-2-Mini", filename=name,
+            revision=REVISION, token=False,
+        ))
+        if hashlib.sha256(src.read_bytes()).hexdigest() != expected:
+            raise ValueError("Tokenizer revision mismatch")
+        files[name] = src
+    target.mkdir()
+    for name, src in files.items():
+        copyfile(src, target / name)
+    return target
 
 
 def make_request(directory, text, seed, *, temperature=0.7, cap=512):
@@ -48,10 +70,9 @@ def make_request(directory, text, seed, *, temperature=0.7, cap=512):
 
 
 def open_candidate(path, project, rest, service, *, authorize=None):
-    """Experimental network example. No client creation, embedded access or default approval.
+    """Native Tinker upload and restore. No client creation, embedded access or default approval.
 
-    The caller must enforce terms, private project, live prices, capacity, exact model
-    and receipt checks at every stage. Do not retry an uncertain operation.
+    The caller checks project access, pricing, storage capacity and receipts. Do not retry an uncertain operation.
     """
     if not callable(authorize) or not isinstance(project, str) or not project.strip():
         raise PermissionError("An authorized private installation is required")
